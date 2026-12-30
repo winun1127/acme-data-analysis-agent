@@ -1,5 +1,5 @@
 import { createUIMessageStreamResponse, toUIMessageStream } from "ai";
-import { errorCode, runAgent } from "@/lib/agent/agent";
+import { errorCode, runAgent, servedModel } from "@/lib/agent/agent";
 import { MODEL } from "@/lib/agent/config";
 import { BadRequest, cleanMessages, takeTurn } from "@/lib/agent/guard";
 
@@ -19,13 +19,18 @@ export async function POST(request: Request) {
   if (!turn.ok) return fail(429, "visitor_limit", turn.reason === "minute" ? "질문이 잠시 몰렸습니다. 1분 뒤에 다시 물어봐 주세요." : "오늘 이 접속에서 쓸 수 있는 질문을 모두 썼습니다. 저장된 분석 예시는 계속 볼 수 있습니다.");
 
   const started = Date.now();
+  let answeredBy = MODEL;
   const result = await runAgent(messages, { abortSignal: request.signal });
   return createUIMessageStreamResponse({
     headers: { "x-questions-left": String(turn.left) },
     stream: toUIMessageStream({
       stream: result.stream,
       sendReasoning: true,
-      messageMetadata: ({ part }) => (part.type === "finish" ? { model: MODEL, seconds: Math.round((Date.now() - started) / 100) / 10, tokens: part.totalUsage.totalTokens } : undefined),
+      messageMetadata: ({ part }) => {
+        // 대체 모델이 답했을 수 있으므로 Gateway가 알려 준 실제 모델을 적는다.
+        if (part.type === "finish-step") answeredBy = servedModel(part.providerMetadata) ?? answeredBy;
+        return part.type === "finish" ? { model: answeredBy, seconds: Math.round((Date.now() - started) / 100) / 10, tokens: part.totalUsage.totalTokens } : undefined;
+      },
       onError: (error) => { console.error("agent error", error); return errorCode(error); },
     }),
   });

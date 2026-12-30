@@ -23,6 +23,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** 실패 응답의 본문이나 스트림의 오류 코드를 화면 문구로 바꾼다. */
 function explain(error: Error): { text: string; quota: boolean } {
   try { const b = JSON.parse(error.message) as { code?: string; message?: string }; if (b.message) return { text: b.message, quota: b.code === "visitor_limit" }; } catch { /* 스트림 오류는 JSON이 아니다 */ }
+  if (error.message.includes("busy")) return { text: "지금 질문이 몰려 AI가 잠시 쉬고 있습니다. 1분 뒤에 다시 물어봐 주세요. 그동안 실제로 실행해 저장해 둔 분석을 볼 수 있습니다.", quota: true };
   if (error.message.includes("quota")) return { text: "오늘 준비한 AI 사용량을 모두 썼습니다. 사용량은 매일 오전 9시에 다시 채워집니다. 그동안 실제로 실행해 저장해 둔 분석을 볼 수 있습니다.", quota: true };
   return { text: "답변을 만들다가 문제가 생겼습니다. 다시 시도해 주세요.", quota: false };
 }

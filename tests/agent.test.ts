@@ -56,6 +56,7 @@ test("끝없이 도구만 불러도 멈춘다", async () => {
 test("한도 오류를 알아본다", () => {
   assert.equal(errorCode({ statusCode: 402, message: "x" }), "quota");
   assert.equal(errorCode(new Error("Failed", { cause: { message: "quota_for_entity_exceeded" } })), "quota");
+  assert.equal(errorCode(new Error("Rate limit exceeded: limit of 5 requests per minute reached. Add credits for more.")), "busy");
   assert.equal(errorCode(new Error("socket hang up")), "failed");
 });
 test("방문자별 한도", () => {
