@@ -14,7 +14,8 @@ export function instructions() {
 2. 분석 도구를 쓴다. 통계는 도구가 계산한다. 직접 계산하지 않는다.
 3. 도구로 답할 수 없을 때만 execute_sql을 쓴다. 표 이름과 열 이름은 tables/overview와 관련 문서에서 확인한 뒤 쓴다. 결과를 그림으로 보여 주는 편이 나으면 create_chart를 쓴다.
 4. 도구가 오류를 주면 오류 문구를 읽고 고쳐서 다시 부른다. 같은 호출을 그대로 되풀이하지 않는다.
-5. 원인을 묻는 질문은 screen_causes 결과만으로 끝내지 않는다. 1위 요인을 compare_groups나 correlate_factor로 확인하고 history/change-log와 맞춰 본다.
+5. 원인을 묻는 질문은 screen_causes 결과만으로 끝내지 않는다. 1위 요인을 compare_groups나 correlate_factor로 확인하고 history/change-log와 맞춰 본다. 이 셋이 서로 맞으면 근거가 충분하니 더 확인하지 말고 답한다.
+6. 도구는 보통 4~8번이면 충분하다. 도구를 부르는 사이에 설명을 쓰지 않는다.
 
 # 되묻기
 - 뜻이 여러 가지라 답이 크게 달라지고 기본 약속으로도 정할 수 없을 때만 ask_user를 부른다. 예: "성능이 어때?"처럼 지표와 제품이 모두 없는 질문.

@@ -3,6 +3,8 @@ import { FALLBACK_MODELS, MAX_OUTPUT_TOKENS, MAX_STEPS, MODEL } from "./config";
 import { instructions } from "./prompt";
 import { tools } from "./tools";
 
+const WRAP_UP = "(시스템 안내) 도구를 쓸 수 있는 횟수를 모두 썼습니다. 도구나 코드를 더 쓰지 말고, 지금까지 확인한 결과만으로 최종 답변을 한국어로 써 주세요. 확인하지 못한 것이 있으면 한 줄로 밝혀 주세요.";
+
 export async function runAgent(messages: UIMessage[], options: { model?: LanguageModel; abortSignal?: AbortSignal } = {}) {
   return streamText({
     model: options.model ?? MODEL,
@@ -10,8 +12,9 @@ export async function runAgent(messages: UIMessage[], options: { model?: Languag
     messages: await convertToModelMessages(messages, { tools }),
     tools,
     stopWhen: [isStepCount(MAX_STEPS), hasToolCall("ask_user")],
-    // 마지막 단계에서는 도구를 막아 반드시 답변으로 끝나게 한다.
-    prepareStep: ({ stepNumber }) => (stepNumber >= MAX_STEPS - 1 ? { toolChoice: "none" as const } : {}),
+    // 마지막 단계에서는 도구를 막는다. 막기만 하면 모델이 도구 호출을 글로 써 버리므로, 이유와 할 일을 함께 알린다.
+    prepareStep: ({ stepNumber, messages: soFar }) =>
+      stepNumber >= MAX_STEPS - 1 ? { toolChoice: "none" as const, messages: [...soFar, { role: "user" as const, content: WRAP_UP }] } : {},
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     temperature: 0.2,
     maxRetries: 1,

@@ -33,7 +33,7 @@ async function ask(id: string, question: string) {
   if (failure || !answer) throw failure ?? new Error("답이 없습니다.");
   const text = answer.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
   const tools = answer.parts.filter((p) => p.type.startsWith("tool-")) as Part[];
-  const results = [["지식베이스를 읽는다", (_: string, p: Part[]) => used(p, "read_knowledge") || id === "vague"] as Check, ...CHECKS[id]].map(([name, check]) => ({ name, ok: check(text, tools) }));
+  const results = [["지식베이스를 읽는다", (_: string, p: Part[]) => used(p, "read_knowledge") || id === "vague"] as Check, ["답에 도구 표기나 코드가 새지 않는다", (t: string) => !/<\/?\w|```/.test(t)] as Check, ...CHECKS[id]].map(([name, check]) => ({ name, ok: check(text, tools) }));
   const passed = results.every((r) => r.ok);
   if (save && passed) writeFileSync(`public/examples/${id}.json`, JSON.stringify({ id, question, model: (answer.metadata as { model: string }).model, recordedAt: new Date().toISOString(), messages: [...messages, answer] }));
   return { passed, results, text, tools, meta: answer.metadata as { model: string; seconds: number; tokens: number } };

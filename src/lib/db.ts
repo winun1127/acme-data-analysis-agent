@@ -12,6 +12,12 @@ export function query<T>(sql: string, ...params: (string | number)[]): T[] {
   return db.prepare(sql).all(...params).map((row) => ({ ...row })) as T[];
 }
 
+/** 이름을 틀린 쿼리에 돌려주는 표와 열 목록. 모델이 한 번에 고칠 수 있게 한다. */
+function schema() {
+  const cols = query<{ t: string; c: string }>("SELECT m.name t, c.name c FROM sqlite_master m JOIN pragma_table_info(m.name) c WHERE m.type = 'table' ORDER BY m.name, c.cid");
+  return [...Map.groupBy(cols, (x) => x.t)].map(([t, xs]) => `${t}(${xs.map((x) => x.c).join(", ")})`).join("; ");
+}
+
 export type SqlResult = { columns: string[]; rows: (string | number | null)[][]; truncated: boolean };
 export const MAX_ROWS = 1000;
 
@@ -67,7 +73,7 @@ export function runSql(sql: string, timeoutMs = 4000): Promise<SqlResult> {
       try {
         const m = JSON.parse(out) as { ok?: SqlResult; error?: string };
         if (m.ok) resolve(m.ok);
-        else reject(new Error(m.error));
+        else reject(new Error(/no such (column|table)/.test(m.error ?? "") ? `${m.error}. 쓸 수 있는 표와 열: ${schema()}` : m.error));
       } catch { reject(new Error("쿼리 결과를 읽지 못했습니다.")); }
     });
     child.stdin.end(JSON.stringify({ path: DB_PATH, sql, max: MAX_ROWS }));

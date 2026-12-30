@@ -43,7 +43,7 @@ test("문서를 읽고 도구를 쓴 뒤 답한다", async () => {
 });
 test("도구 오류는 글로 돌아가고 흐름이 이어진다", async () => {
   const t = toolParts(await run([["execute_sql", { purpose: "x", sql: "SELECT nope FROM lot" }], ["create_chart", { title: "월별", sql: "SELECT substr(made_on,1,7) m, count(*) n FROM lot GROUP BY 1", type: "bar", x: "m", y: "n" }], "끝"]));
-  assert.match(String(t[0].output.error), /nope/);
+  assert.match(String(t[0].output.error), /nope.*lot\(lot_no, product_id/);
   assert.equal(t[1].output.title, "월별");
 });
 test("되물으면 차례를 끝낸다", async () => {
