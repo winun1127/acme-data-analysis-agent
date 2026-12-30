@@ -19,7 +19,7 @@ export const tools: ToolSet = {
   execute_sql: tool({
     description: `SQLite에 SELECT 하나를 실행한다. 읽기 전용이고 4초 제한이 있다. 결과는 ${PREVIEW}행까지 보인다. 분석 도구로 답할 수 없는 질문(생산량, 재시험률 등)에만 쓴다.`,
     inputSchema: z.object({ purpose: z.string().describe("무엇을 알아보는 쿼리인지 한 문장"), sql: z.string() }),
-    execute: ({ sql }) => safely(async () => { const r = await runSql(sql); return { columns: r.columns, rows: r.rows.slice(0, PREVIEW), row_count: r.truncated ? "1000+" : r.rows.length }; }),
+    execute: ({ sql }) => safely(async () => { const r = await runSql(sql); return { columns: r.columns, rows: r.rows.slice(0, PREVIEW), row_count: r.truncated ? "1000+" : r.rows.length, ...(r.rows.length > PREVIEW ? { omitted: `앞 ${PREVIEW}행만 보인다. 보이는 행만으로 전체를 단정하지 않는다.` } : {}) }; }),
   }),
   create_chart: tool({
     description: "SELECT 결과를 차트로 그려 리포트 화면에 띄운다. 분석 도구가 이미 차트를 만들어 주는 질문에는 쓰지 않는다.",

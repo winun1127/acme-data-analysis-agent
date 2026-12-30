@@ -337,7 +337,7 @@ export function summarize(report: Report) {
     panels: report.panels.map((p) => ({
       panel: p.label, verdict: p.verdict,
       stats: Object.fromEntries(p.stats.map((x) => [x.label, x.hint ? `${x.value} (${x.hint})` : x.value])),
-      tables: p.tables.map((t) => ({ title: t.title, columns: t.columns, rows: t.rows.slice(0, 24), ...(t.rows.length > 24 ? { omitted: t.rows.length - 24 } : {}) })),
+      tables: p.tables.map((t) => ({ title: t.title, columns: t.columns, rows: t.rows.slice(0, 24), ...(t.rows.length > 24 ? { omitted: `뒤의 ${t.rows.length - 24}행은 보이지 않는다. 보이는 행만으로 전체를 단정하지 않는다.` } : {}) })),
     })),
     notes: report.notes,
   };

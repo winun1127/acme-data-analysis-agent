@@ -28,7 +28,6 @@ export async function POST(request: Request) {
       sendReasoning: true,
       messageMetadata: ({ part }) => {
         // 대체 모델이 답했을 수 있으므로 Gateway가 알려 준 실제 모델을 적는다.
-        if (part.type === "finish-step" && process.env.LOG_ROUTING) console.log("routing", part.response.modelId, JSON.stringify(part.providerMetadata));
         if (part.type === "finish-step") answeredBy = servedModel(part.providerMetadata, part.response.modelId) ?? answeredBy;
         return part.type === "finish" ? { model: answeredBy, seconds: Math.round((Date.now() - started) / 100) / 10, tokens: part.totalUsage.totalTokens } : undefined;
       },
