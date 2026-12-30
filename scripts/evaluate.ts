@@ -33,9 +33,9 @@ async function ask(id: string, question: string) {
   if (failure || !answer) throw failure ?? new Error("답이 없습니다.");
   const text = answer.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
   const tools = answer.parts.filter((p) => p.type.startsWith("tool-")) as Part[];
-  const results = [["지식베이스를 읽는다", (_: string, p: Part[]) => used(p, "read_knowledge") || id === "vague"] as Check, ["답에 도구 표기나 코드가 새지 않는다", (t: string) => !/<\/?\w|```/.test(t)] as Check, ...CHECKS[id]].map(([name, check]) => ({ name, ok: check(text, tools) }));
+  const results = [["지식베이스를 읽는다", (_: string, p: Part[]) => used(p, "read_knowledge") || id === "vague"] as Check, ["답에 도구 표기나 코드가 새지 않는다", (t: string) => !/<\/?[a-z_]|```/i.test(t)] as Check, ...CHECKS[id]].map(([name, check]) => ({ name, ok: check(text, tools) }));
   const passed = results.every((r) => r.ok);
-  if (save && passed) writeFileSync(`public/examples/${id}.json`, JSON.stringify({ id, question, model: (answer.metadata as { model: string }).model, recordedAt: new Date().toISOString(), messages: [...messages, answer] }));
+  if (save && passed) writeFileSync(`public/examples/${id}.json`, JSON.stringify({ id, question, model: (answer.metadata as { model: string }).model, recordedAt: new Date().toISOString(), messages: [...messages, answer] }, (k, v) => (k === "providerMetadata" || k === "callProviderMetadata" ? undefined : v)));
   return { passed, results, text, tools, meta: answer.metadata as { model: string; seconds: number; tokens: number } };
 }
 
@@ -44,7 +44,7 @@ for (const e of EXAMPLES.filter((x) => !only.length || only.includes(x.id))) {
   try {
     const r = await ask(e.id, e.question);
     if (!r.passed) failed++;
-    console.log(`\n${r.passed ? "통과" : "실패"} ${e.id} (${r.meta?.seconds}초, ${r.meta?.tokens} 토큰)`);
+    console.log(`\n${r.passed ? "통과" : "실패"} ${e.id} (${r.meta?.seconds}초, ${r.meta?.tokens} 토큰, ${r.meta?.model})`);
     for (const c of r.results) console.log(`  ${c.ok ? "✓" : "✗"} ${c.name}`);
     console.log("  도구:", r.tools.map((t) => `${t.type.slice(5)}${t.output?.error ? "(오류)" : ""} ${JSON.stringify(t.input).slice(0, 140)}`).join("\n        "));
     console.log("  답:", r.text.replace(/\n/g, "\n      "));

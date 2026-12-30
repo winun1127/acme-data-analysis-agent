@@ -36,8 +36,8 @@ export function errorCode(error: unknown): "busy" | "quota" | "failed" {
 }
 
 /** Gateway 응답 정보에서 실제로 답한 모델을 찾는다. */
-export function servedModel(metadata: unknown): string | undefined {
+export function servedModel(metadata: unknown, responseModel?: string): string | undefined {
   const routing = (metadata as { gateway?: { routing?: { modelAttempts?: { modelId?: string; canonicalSlug?: string; success?: boolean }[] } } } | undefined)?.gateway?.routing;
   const hit = routing?.modelAttempts?.find((a) => a.success);
-  return hit?.canonicalSlug ?? hit?.modelId;
+  return hit?.canonicalSlug ?? hit?.modelId ?? responseModel;
 }
