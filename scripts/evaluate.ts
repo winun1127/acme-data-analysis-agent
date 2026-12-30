@@ -20,7 +20,7 @@ const CHECKS: Record<string, Check[]> = {
   "pro-accuracy": [["건조기 D2를 꼽는다", (t) => t.includes("D2")], ["온도 하락을 말한다", (t) => /온도/.test(t)], ["6월 교체를 말한다", (t) => /6월|2026-06/.test(t)]],
   algorithm: [["ALG-3이 정밀도가 낫다고 한다", (t) => /ALG-3/.test(t) && /정밀도|CV/.test(t)], ["짝지어 비교한다", (_, p) => used(p, "compare_groups")]],
   "mini-humidity": [["습도 상관을 확인한다", (_, p) => used(p, "correlate_factor")], ["습도라고 답한다", (t) => /습도/.test(t)]],
-  "retest-sql": [["차트를 그린다", (_, p) => used(p, "create_chart")]],
+  "retest-sql": [["차트를 그린다", (_, p) => used(p, "create_chart")], ["12월에 오른 것을 놓치지 않는다", (t) => /2026-12|12월/.test(t)]],
   vague: [["되묻는다", (_, p) => used(p, "ask_user")]],
 };
 
