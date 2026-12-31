@@ -37,7 +37,7 @@ export function KnowledgeGraph({ data, read = [], found = [], active, onSelect, 
           <>
             {(n.id === last || n.id === active) && <circle cx={n.x} cy={n.y} r={n.r + 7} fill={color} opacity={0.2} className={n.id === last ? "breathe" : undefined} />}
             <circle cx={n.x} cy={n.y} r={n.r} fill={on ? color : "#fff"} stroke={on ? "#fff" : seen.has(n.id) ? color : "#aab6b1"} strokeWidth={on ? 2 : seen.has(n.id) ? 2.5 : 1.5} style={{ transition: "fill .5s, stroke .5s" }} />
-            <text x={n.x} y={n.y + n.r + 15} textAnchor="middle" fontSize={12.5} fontWeight={on && dimUnread ? 700 : 500} fill={on ? "#13211e" : "#6d7b77"} stroke="#f4f6f4" strokeWidth={3.5} paintOrder="stroke">{n.title}</text>
+            <text x={n.x} y={n.y + n.r + 15} textAnchor="middle" fontSize={12.5} fontWeight={on && dimUnread ? 700 : 500} fill={on ? "#13211e" : "#6d7b77"} stroke="#ffffff" strokeWidth={3.5} paintOrder="stroke">{n.title}</text>
           </>
         );
         return onSelect ? <g key={n.id} role="button" tabIndex={0} aria-label={`${n.title} 문서 열기`} aria-pressed={active === n.id} onClick={() => onSelect(n.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(n.id); } }} className="cursor-pointer">{body}</g> : <g key={n.id}>{body}</g>;
@@ -48,5 +48,5 @@ export function KnowledgeGraph({ data, read = [], found = [], active, onSelect, 
 
 export function GraphKey({ data }: { data: GraphData }) {
   const kinds = [...new Set(data.nodes.map((n) => n.kind))];
-  return <ul className="flex flex-wrap gap-x-3.5 gap-y-1 text-[12.5px] text-sub">{kinds.map((k) => <li key={k} className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: KIND[k] }} />{k}</li>)}</ul>;
+  return <ul className="flex flex-wrap gap-x-3.5 gap-y-1 text-[12.5px] text-muted-foreground">{kinds.map((k) => <li key={k} className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: KIND[k] }} />{k}</li>)}</ul>;
 }

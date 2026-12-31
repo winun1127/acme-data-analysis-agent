@@ -123,5 +123,5 @@ const KEYS: Record<Chart["kind"], [string, string][]> = {
 };
 export function ChartKey({ chart }: { chart: Chart }) {
   const keys = KEYS[chart.kind].filter(([k]) => (k !== "추세선" || (chart.kind === "scatter" && chart.fit)) && (k !== "평소와 다른 구간" || (chart.kind === "trend" && chart.points.some((p) => p.flag))));
-  return keys.length ? <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-sub">{keys.map(([k, color]) => <li key={k} className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: color }} />{k}</li>)}</ul> : null;
+  return keys.length ? <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted-foreground">{keys.map(([k, color]) => <li key={k} className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: color }} />{k}</li>)}</ul> : null;
 }

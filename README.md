@@ -8,8 +8,8 @@
 
 | 화면 | 내용 |
 | --- | --- |
-| 에이전트 | 질문하면 Agent가 거친 단계, 읽은 문서, 만든 리포트를 보여 줍니다 |
-| 모니터링 | 최근 3개월에 달라진 지표를 찾아 보여 주고, 바로 Agent에게 원인을 물을 수 있습니다 |
+| 데이터 분석 에이전트 | 채팅으로 물으면 생각과 도구 호출을 차례로 보여 주고, 만든 리포트를 오른쪽 Artifact 패널에 엽니다. 대화는 브라우저에 저장됩니다 |
+| 대시보드 | 최근 3개월에 달라진 지표를 찾아 보여 주고, 바로 Agent에게 원인을 물을 수 있습니다 |
 | 지식베이스 | Agent가 읽는 문서 27개와 그 연결을 그래프로 봅니다 |
 | MCP 서버 | `/api/mcp`로 같은 도구를 다른 AI 앱에서 씁니다 |
 
@@ -46,7 +46,9 @@ flowchart TB
 | `src/lib/analysis/` | 통계 함수, 분석 도구 7종, 입력 해석 |
 | `src/lib/agent/` | 지시문, 도구 정의, 방문자 한도 |
 | `src/lib/db.ts` | 별도 프로세스에서 도는 읽기 전용 SQL |
-| `src/components/` | 화면 |
+| `src/components/ai-elements/` | AI Elements 기반 대화, 도구 호출, 추론, 입력창, Artifact |
+| `src/components/ui/` | shadcn/ui |
+| `src/components/` | 채팅, Artifact 패널, 리포트, 차트, 지식 그래프 |
 
 ## 실행
 

@@ -1,29 +1,100 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 @source "../../node_modules/streamdown/dist";
 
-@theme {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --color-ink: #13211e;
-  --color-sub: #53625e;
-  --color-faint: #6d7b77;
-  --color-line: #dde3e0;
-  --color-paper: #f4f6f4;
-  --color-card: #ffffff;
-  --color-brand: #00756a;
-  --color-brand-deep: #07463f;
-  --color-tint: #e2f1ed;
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: calc(var(--radius) * 1);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   --color-good: #006c10;
-  --color-bad: #b3261e;
-  --color-bad-tint: #fcebe9;
   --color-warn: #8a5300;
   --color-warn-tint: #fff3dc;
 }
-html { color-scheme: light; background: var(--color-paper); color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
-button:not(:disabled), summary { cursor: pointer; }
+
+:root {
+  /* acme 브랜드 색: 청록 #00756a, 짙은 청록 #07463f */
+  --background: #ffffff;
+  --foreground: #13211e;
+  --card: #ffffff;
+  --card-foreground: #13211e;
+  --popover: #ffffff;
+  --popover-foreground: #13211e;
+  --primary: #00756a;
+  --primary-foreground: #ffffff;
+  --secondary: #e2f1ed;
+  --secondary-foreground: #13211e;
+  --muted: #f2f5f3;
+  --muted-foreground: #5a6965;
+  --accent: #e2f1ed;
+  --accent-foreground: #13211e;
+  --destructive: #b3261e;
+  --border: #dde3e0;
+  --input: #cfd8d4;
+  --ring: #00756a;
+  --chart-1: #00907f;
+  --chart-2: #f47230;
+  --chart-3: #257de0;
+  --chart-4: #6a4ce2;
+  --chart-5: #f2a600;
+  --radius: 0.625rem;
+  --sidebar: #f8faf9;
+  --sidebar-foreground: #13211e;
+  --sidebar-primary: #00756a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2f1ed;
+  --sidebar-accent-foreground: #13211e;
+  --sidebar-border: #dde3e0;
+  --sidebar-ring: #00756a;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; color-scheme: light; word-break: keep-all; overflow-wrap: anywhere; }
+  body { @apply bg-background text-foreground; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
 .nums { font-variant-numeric: tabular-nums; }
 
 /* 답변과 문서의 글 모양 */
@@ -35,16 +106,16 @@ button:not(:disabled), summary { cursor: pointer; }
 .prose-acme ul { list-style: disc; padding-left: 1.2em; }
 .prose-acme ol { list-style: decimal; padding-left: 1.4em; }
 .prose-acme li + li { margin-top: 0.3em; }
-.prose-acme li::marker { color: var(--color-brand); }
+.prose-acme li::marker { color: var(--primary); }
 .prose-acme strong { font-weight: 700; }
 .prose-acme code { font-family: var(--font-mono); font-size: 0.86em; background: #eaefec; padding: 0.12em 0.36em; border-radius: 4px; }
 .prose-acme pre { overflow-x: auto; background: #10211e; color: #dcebe6; padding: 14px 16px; border-radius: 10px; font-size: 13px; line-height: 1.6; }
 .prose-acme pre code { background: none; padding: 0; color: inherit; }
-.prose-acme a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+.prose-acme a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .prose-acme .table-wrap { overflow-x: auto; }
 .prose-acme table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
-.prose-acme th, .prose-acme td { border-bottom: 1px solid var(--color-line); padding: 8px 10px; text-align: left; vertical-align: top; }
-.prose-acme th { font-weight: 600; color: var(--color-sub); white-space: nowrap; }
+.prose-acme th, .prose-acme td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.prose-acme th { font-weight: 600; color: var(--muted-foreground); white-space: nowrap; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 .rise { animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }

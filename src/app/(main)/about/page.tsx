@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = { title: "작동 방식" };
-const link = "font-medium text-brand underline underline-offset-4";
+const link = "font-medium text-primary underline underline-offset-4";
 
 const STEPS = [
   ["문서를 먼저 읽는다", "\"정밀도가 나쁘다\"가 무슨 뜻인지, 시생산 lot은 넣는지 빼는지는 데이터베이스에 적혀 있지 않습니다. Agent는 질문을 받으면 지식베이스에서 용어와 기준을 찾아 원문 그대로 읽습니다."],
@@ -26,33 +26,33 @@ const DIFF = [
 
 export default function Page() {
   return (
-    <main id="main" className="mx-auto w-full max-w-[860px] px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[860px] px-4 py-10 sm:px-6">
       <h1 className="text-[29px] font-bold leading-snug tracking-tight">작은 모델로도 믿을 수 있는<br />분석을 하도록 만든 Agent</h1>
-      <p className="mt-4 max-w-[64ch] text-[16px] leading-relaxed text-sub">제조사 품질팀이 쓰는 데이터 분석 Agent의 공개 데모입니다. 회사 밖으로 데이터를 내보낼 수 없어 직접 운영하는 작은 언어 모델을 써야 했고, 부족한 추론 능력은 지식베이스와 분석 도구로 채웠습니다.</p>
+      <p className="mt-4 max-w-[64ch] text-[16px] leading-relaxed text-muted-foreground">제조사 품질팀이 쓰는 데이터 분석 Agent의 공개 데모입니다. 회사 밖으로 데이터를 내보낼 수 없어 직접 운영하는 작은 언어 모델을 써야 했고, 부족한 추론 능력은 지식베이스와 분석 도구로 채웠습니다.</p>
 
       <section className="mt-12"><h2 className="text-[20px] font-bold">질문 하나를 푸는 순서</h2>
-        <ol className="mt-5 grid gap-x-10 gap-y-7 sm:grid-cols-2">{STEPS.map(([t, d], i) => <li key={t}><h3 className="flex gap-2.5 text-[16px] font-bold"><span className="nums text-brand">{i + 1}</span>{t}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-sub">{d}</p></li>)}</ol>
+        <ol className="mt-5 grid gap-x-10 gap-y-7 sm:grid-cols-2">{STEPS.map(([t, d], i) => <li key={t}><h3 className="flex gap-2.5 text-[16px] font-bold"><span className="nums text-primary">{i + 1}</span>{t}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{d}</p></li>)}</ol>
       </section>
 
       <section className="mt-14"><h2 className="text-[20px] font-bold">구조</h2><Architecture /></section>
 
       <section className="mt-14"><h2 className="text-[20px] font-bold">RAG 대신 원문을 찾아 읽는 이유</h2>
-        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-sub">비슷한 뜻의 조각을 가져오는 방식은 표의 한 줄이나 예외 조항이 잘려 나가기 쉽습니다. 품질 기준은 한 줄 차이로 답이 뒤집힙니다. 문서가 수십 개이고 용어가 정해져 있으니, 정확한 낱말로 문서를 찾아 통째로 읽는 편이 낫습니다. 무엇을 읽고 답했는지도 그대로 남습니다. <Link className={link} href="/knowledge">지식베이스 보기</Link></p>
+        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-muted-foreground">비슷한 뜻의 조각을 가져오는 방식은 표의 한 줄이나 예외 조항이 잘려 나가기 쉽습니다. 품질 기준은 한 줄 차이로 답이 뒤집힙니다. 문서가 수십 개이고 용어가 정해져 있으니, 정확한 낱말로 문서를 찾아 통째로 읽는 편이 낫습니다. 무엇을 읽고 답했는지도 그대로 남습니다. <Link className={link} href="/knowledge">지식베이스 보기</Link></p>
       </section>
 
       <section className="mt-14"><h2 className="text-[20px] font-bold">정답을 심어 둔 데이터</h2>
-        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-sub">Agent가 그럴듯한 말을 하는지가 아니라 맞는 답을 하는지 확인하려고, 가상 데이터를 만들 때 원인과 함정을 함께 심었습니다. 먼저 질문해 보고 아래를 열어 답을 맞춰 보세요.</p>
-        <details className="mt-4 rounded-xl border border-line bg-card px-4 py-3"><summary className="text-[15px] font-semibold text-brand">심어 둔 정답 보기</summary><dl className="mt-3 space-y-2.5 text-[15px]">{TRUTH.map(([k, v]) => <div key={k} className="flex gap-4"><dt className="w-14 shrink-0 font-semibold">{k}</dt><dd className="text-sub">{v}</dd></div>)}</dl></details>
+        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-muted-foreground">Agent가 그럴듯한 말을 하는지가 아니라 맞는 답을 하는지 확인하려고, 가상 데이터를 만들 때 원인과 함정을 함께 심었습니다. 먼저 질문해 보고 아래를 열어 답을 맞춰 보세요.</p>
+        <details className="mt-4 rounded-xl border border-border bg-card px-4 py-3"><summary className="text-[15px] font-semibold text-primary">심어 둔 정답 보기</summary><dl className="mt-3 space-y-2.5 text-[15px]">{TRUTH.map(([k, v]) => <div key={k} className="flex gap-4"><dt className="w-14 shrink-0 font-semibold">{k}</dt><dd className="text-muted-foreground">{v}</dd></div>)}</dl></details>
       </section>
 
       <section className="mt-14"><h2 className="text-[20px] font-bold">실제 서비스와 다른 점</h2>
-        <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[560px] text-left text-[14.5px]"><thead><tr className="border-b-2 border-line text-[13.5px] text-sub"><th className="py-2.5 pr-4 font-semibold"><span className="sr-only">항목</span></th><th className="py-2.5 pr-4 font-semibold">실제 서비스</th><th className="py-2.5 font-semibold">이 데모</th></tr></thead><tbody>{DIFF.map(([k, a, b]) => <tr key={k} className="border-b border-line align-top"><th scope="row" className="whitespace-nowrap py-3 pr-4 font-semibold">{k}</th><td className="py-3 pr-4 text-sub">{a}</td><td className="py-3">{b}</td></tr>)}</tbody></table></div>
+        <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[560px] text-left text-[14.5px]"><thead><tr className="border-b-2 border-border text-[13.5px] text-muted-foreground"><th className="py-2.5 pr-4 font-semibold"><span className="sr-only">항목</span></th><th className="py-2.5 pr-4 font-semibold">실제 서비스</th><th className="py-2.5 font-semibold">이 데모</th></tr></thead><tbody>{DIFF.map(([k, a, b]) => <tr key={k} className="border-b border-border align-top"><th scope="row" className="whitespace-nowrap py-3 pr-4 font-semibold">{k}</th><td className="py-3 pr-4 text-muted-foreground">{a}</td><td className="py-3">{b}</td></tr>)}</tbody></table></div>
       </section>
 
       <section className="mt-14"><h2 className="text-[20px] font-bold">쓰던 AI 도구에 연결하기</h2>
-        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-sub">같은 분석 도구와 지식베이스를 MCP 서버로도 열어 두었습니다. MCP를 지원하는 AI 앱에 이 사이트 주소 뒤에 <code className="rounded bg-line/70 px-1.5 py-0.5 font-mono text-[13.5px]">/api/mcp</code>를 붙여 등록하면 됩니다. 인증은 없습니다.</p>
+        <p className="mt-3 max-w-[66ch] text-[15.5px] leading-relaxed text-muted-foreground">같은 분석 도구와 지식베이스를 MCP 서버로도 열어 두었습니다. MCP를 지원하는 AI 앱에 이 사이트 주소 뒤에 <code className="rounded bg-border/70 px-1.5 py-0.5 font-mono text-[13.5px]">/api/mcp</code>를 붙여 등록하면 됩니다. 인증은 없습니다.</p>
       </section>
-      <p className="mt-14 border-t border-line pt-5 text-[14px] leading-relaxed text-sub">만든 사람과 다른 프로젝트는 <a className={link} href="https://winun1127.github.io">포트폴리오</a>에, 전체 코드는 <a className={link} href="https://github.com/winun1127/acme-data-analysis-agent">GitHub</a>에 있습니다. acme는 실제 회사가 아니며, 의료나 제조 판단에 쓸 수 없습니다.</p>
+      <p className="mt-14 border-t border-border pt-5 text-[14px] leading-relaxed text-muted-foreground">만든 사람과 다른 프로젝트는 <a className={link} href="https://winun1127.github.io">포트폴리오</a>에, 전체 코드는 <a className={link} href="https://github.com/winun1127/acme-data-analysis-agent">GitHub</a>에 있습니다. acme는 실제 회사가 아니며, 의료나 제조 판단에 쓸 수 없습니다.</p>
     </main>
   );
 }
