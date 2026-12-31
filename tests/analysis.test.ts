@@ -57,3 +57,9 @@ test("SQL은 읽기만 허용한다", async () => {
   await assert.rejects(runSql("SELECT nope FROM lot"), /nope/);
   await assert.rejects(runSql("WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c) SELECT count(*) FROM c", 500), /중단/);
 });
+
+test("출하 보류 lot은 lot.status로 고른다", () => {
+  const held = analyze("list_lots", { status: "보류", period: "all", filters: { enzyme_lot: "ENZ-2609" } });
+  assert.equal(held.panels[0].tables[0].rows.length, 7);
+  assert.ok(held.panels[0].tables[0].rows.every((r) => r[3] === "보류"));
+});

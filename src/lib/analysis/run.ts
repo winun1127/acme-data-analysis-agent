@@ -249,6 +249,9 @@ function list(raw: RawArgs, scope: Scope): Panel[] {
   const m = scope.metric;
   const limit = Math.min(100, Math.max(1, Number(raw.limit) || 20));
   let rows = scope.rows;
+  const status = String(raw.status ?? "").trim();
+  if (status && !["보류", "출하"].includes(status)) throw new InputError(`status "${status}"은 쓸 수 없습니다. 가능한 값: 보류, 출하`);
+  if (status) rows = rows.filter((o) => o.status === status);
   if (isTrue(raw.only_failed)) rows = rows.filter((o) => (["precision_cv", "precision_sd", "accuracy_within_15", "accuracy_bias"] as const).some((k) => !passes(o.values[k]!, limitsOf(o.family, METRICS[k]))));
   const badness = (o: Observation) => (m.better === "zero" ? Math.abs(value(o, m)) : m.better === "low" ? value(o, m) : -value(o, m));
   const sort = String(raw.sort ?? "worst").toLowerCase();
@@ -257,7 +260,7 @@ function list(raw: RawArgs, scope: Scope): Panel[] {
   const count = new Set(rows.map((o) => o.lot)).size;
   return [{
     id: "lots", label: "Lot 목록",
-    verdict: count ? `조건에 맞는 lot은 ${count}개입니다.${sorted.length > shown.length ? ` 그중 ${shown.length}개를 보여 줍니다.` : ""}` : "조건에 맞는 lot이 없습니다.",
+    verdict: count ? `${[status && `출하 판정이 ${status}`, isTrue(raw.only_failed) && "평균이 판정 기준을 벗어남"].filter(Boolean).join(", ") || "조건에 맞음"}: lot ${count}개.${sorted.length > shown.length ? ` 그중 ${shown.length}개를 보여 줍니다.` : ""}` : "조건에 맞는 lot이 없습니다.",
     stats: [{ label: "해당 lot", value: `${count}개`, hint: `전체 ${new Set(scope.rows.map((o) => o.lot)).size}개 중` }],
     charts: [],
     tables: [{ title: "Lot 목록", columns: ["lot", "제품", "생산일", "판정", "CV(%)", "저농도 SD", "±15%(%)", "편향(%)", "효소 lot", "건조기", "라인"], rows: shown.map((o) => [o.lot, String(o.factors.product), o.madeOn, o.status, num(o.values.precision_cv!, 2), num(o.values.precision_sd!, 2), num(o.values.accuracy_within_15!, 1), num(o.values.accuracy_bias!, 2), o.factors.enzyme_lot, o.factors.dryer, o.factors.line]) }],

@@ -8,7 +8,7 @@ import { InputError } from "./types";
  */
 export type RawArgs = {
   metric?: string; family?: string; product?: string; period?: string; algorithm?: string; round?: string; include_pilot?: boolean | string;
-  filters?: Record<string, unknown> | string; factor?: string; bucket?: string; only_failed?: boolean | string; sort?: string; limit?: number | string; lot_no?: string;
+  filters?: Record<string, unknown> | string; factor?: string; bucket?: string; only_failed?: boolean | string; status?: string; sort?: string; limit?: number | string; lot_no?: string;
 };
 
 const flat = (s: unknown) => String(s ?? "").toLowerCase().replace(/^acme\s*/, "").replace(/[\s_\-()%±]/g, "");

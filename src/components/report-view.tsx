@@ -19,7 +19,7 @@ function DataTable({ table, max = 200 }: { table: Table; max?: number }) {
         <TableHeader className="sticky top-0 bg-muted">
           <TableRow>{table.columns.map((c, i) => <TableHead key={i} scope="col" className={clsx("h-9 px-3 text-muted-foreground", numeric[i] && "text-right")}>{c}</TableHead>)}</TableRow>
         </TableHeader>
-        <TableBody>{table.rows.slice(0, max).map((r, i) => <TableRow key={i}>{r.map((v, j) => <TableCell key={j} className={clsx("px-3 py-1.5", numeric[j] ? "text-right" : j > 0 && "whitespace-normal")}>{cell(v)}</TableCell>)}</TableRow>)}</TableBody>
+        <TableBody>{table.rows.slice(0, max).map((r, i) => <TableRow key={i}>{r.map((v, j) => <TableCell key={j} className={clsx("px-3 py-1.5", numeric[j] ? "text-right" : String(v ?? "").length > 24 && "min-w-48 whitespace-normal")}>{cell(v)}</TableCell>)}</TableRow>)}</TableBody>
       </table>
       {table.rows.length > max && <p className="border-t border-border px-3 py-2 text-[13px] text-muted-foreground">앞의 {max}행만 보입니다. 전체는 CSV로 받을 수 있습니다.</p>}
     </div>

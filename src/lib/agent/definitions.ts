@@ -25,7 +25,7 @@ export const ANALYSIS: Record<AnalysisTool, { description: string; schema: z.Zod
   screen_causes: { description: "원재료, 설비, 공정값 14개를 한 번에 훑어 지표를 가장 잘 설명하는 요인을 순위로 준다. '왜', '원인'을 물으면 먼저 쓴다. 나빠진 기간으로 period를 좁힌다.", schema: z.object(common) },
   correlate_factor: { description: "숫자 공정값 하나와 지표의 상관을 본다. Pearson, Spearman, 기울기를 준다.", schema: z.object({ factor: z.string().describe(`숫자 요인. ${numberKeys}`), ...common }) },
   control_chart: { description: "생산 순서대로 관리도를 그려 이상 신호(Nelson 규칙)와 공정능력(Cpk, Ppk)을 준다. '안정적인가', '이상 lot', '공정능력'에 쓴다.", schema: z.object(common) },
-  list_lots: { description: "조건에 맞는 lot을 목록으로 준다. '기준을 벗어난 lot', '가장 나쁜 lot'에 쓴다.", schema: z.object({ ...common, only_failed: z.boolean().optional().describe("평균이 판정 기준을 벗어난 lot만"), sort: z.enum(["worst", "best", "newest"]).optional(), limit: z.number().optional().describe("최대 100, 기본 20") }) },
+  list_lots: { description: "조건에 맞는 lot을 목록으로 준다. '기준을 벗어난 lot', '가장 나쁜 lot', '출하 보류된 lot'에 쓴다.", schema: z.object({ ...common, status: z.enum(["보류", "출하"]).optional().describe("실제 출하 판정. 보류된 lot을 찾을 때 쓴다"), only_failed: z.boolean().optional().describe("평균이 판정 기준을 벗어난 lot만. 출하 보류와는 다르다"), sort: z.enum(["worst", "best", "newest"]).optional(), limit: z.number().optional().describe("최대 100, 기본 20") }) },
   lot_detail: { description: "lot 하나의 시험 결과, 투입 원재료, 공정값이 평소와 얼마나 다른지 본다.", schema: z.object({ lot_no: z.string().describe("예: H1-2610-003") }) },
 };
 export { TOOL_NAMES };
